@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>English Idiom Master 200</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;700;900&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --uk-red: #C8102E;
+            --uk-blue: #012169;
+            --uk-white: #FFFFFF;
+            --gold: #D4AF37;
+            --gold-light: #F4D06F;
+            --paper: #FDFBF7;
+            --text: #2C3E50;
+            --success: #27AE60;
+            --error: #C0392B;
+            --glass: rgba(255, 255, 255, 0.96);
+            --gradient-primary: linear-gradient(135deg, #012169 0%, #1a3a8a 100%);
+            --gradient-secondary: linear-gradient(135deg, #C8102E 0%, #e0304a 100%);
+            --gradient-gold: linear-gradient(135deg, #D4AF37 0%, #F4D06F 100%);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f5f7fa;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(200, 16, 46, 0.04) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(1, 33, 105, 0.04) 0%, transparent 50%),
+                url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23012169' fill-opacity='0.03'%3E%3Ccircle cx='20' cy='20' r='2'/%3E%3Ccircle cx='100' cy='100' r='2'/%3E%3Ccircle cx='20' cy='100' r='2'/%3E%3Ccircle cx='100' cy='20' r='2'/%3E%3C/g%3E%3Cpath d='M0 60 L120 60 M60 0 L60 120' stroke='%23C8102E' stroke-width='0.3' opacity='0.05'/%3E%3Cpath d='M10 10 L110 110 M110 10 L10 110' stroke='%23012169' stroke-width='0.2' opacity='0.03'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: cover, cover, 120px 120px;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: repeat;
+            min-height: 100vh;
+            color: var(--text);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        body::before,
+        body::after {
+            content: '';
+            position: fixed;
+            width: 100px;
+            height: 100px;
+            border: 3px solid rgba(1, 33, 105, 0.12);
+            pointer-events: none;
+            z-index: 0;
+        }
+        body::before {
+            top: 20px;
+            left: 20px;
+            border-right: none;
+            border-bottom: none;
+            border-radius: 0 0 25px 0;
+        }
+        body::after {
+            bottom: 20px;
+            right: 20px;
+            border-left: none;
+            border-top: none;
+            border-radius: 25px 0 0 0;
+        }
+
+        .top-bar {
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, 
+                var(--uk-blue) 0%, var(--uk-blue) 33%, 
+                var(--uk-white) 33%, var(--uk-white) 66%, 
+                var(--uk-red) 66%, var(--uk-red) 100%);
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 550px;
+            padding: 30px 20px 80px 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding: 0 5px;
+        }
+
+        .back-btn {
+            background: var(--gradient-primary);
+            border: none;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(1, 33, 105, 0.4);
+            font-family: 'Merriweather', serif;
+        }
+        .back-btn:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 8px 25px rgba(1, 33, 105, 0.5);
+        }
+
+        .score-badge {
+            background: var(--gradient-secondary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 800;
+            font-size: 16px;
+            box-shadow: 0 4px 15px rgba(200, 16, 46, 0.4);
+            font-family: 'Merriweather', serif;
+        }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 16px;
+            padding: 35px 28px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.12);
+            margin-bottom: 20px;
+            animation: slideUp 0.5s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 5px;
+            background: var(--gradient-gold);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 { 
+            font-family: 'Merriweather', serif;
+            font-size: 36px; 
+            font-weight: 900; 
+            margin-bottom: 12px; 
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            text-shadow: none;
+            letter-spacing: -0.5px;
+        }
+        h2 { 
+            font-family: 'Merriweather', serif;
+            font-size: 24px; 
+            font-weight: 700; 
+            color: var(--uk-blue);
+            margin-bottom: 20px; 
+            text-align: center; 
+            border-bottom: 3px solid var(--gold);
+            padding-bottom: 12px;
+            display: inline-block;
+            width: 100%;
+        }
+        p { font-size: 16px; line-height: 1.7; color: #555; }
+
+        .btn {
+            width: 100%;
+            padding: 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            color: var(--text);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        .btn:hover::after { left: 100%; }
+        
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: var(--uk-blue);
+            box-shadow: 0 5px 20px rgba(1, 33, 105, 0.3);
+        }
+        .btn-primary:hover { 
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(1, 33, 105, 0.4);
+        }
+        
+        .btn-secondary {
+            background: var(--gradient-secondary);
+            color: white;
+            border-color: var(--uk-red);
+            box-shadow: 0 5px 20px rgba(200, 16, 46, 0.3);
+        }
+        .btn-secondary:hover { 
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(200, 16, 46, 0.4);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--text);
+            text-align: left;
+            justify-content: flex-start;
+        }
+        .btn-outline:hover { 
+            border-color: var(--uk-blue); 
+            color: var(--uk-blue); 
+            background: #f8f9ff;
+            transform: translateX(5px);
+        }
+
+        .btn-mode {
+            background: white;
+            color: var(--text);
+            text-align: left;
+            justify-content: flex-start;
+            border: 2px solid #eee;
+            transition: all 0.3s;
+        }
+        .btn-mode:hover {
+            border-color: var(--gold);
+            transform: translateX(5px);
+        }
+        .btn-mode.selected {
+            border-color: var(--uk-blue);
+            background: linear-gradient(135deg, #f0f4ff 0%, #e8efff 100%);
+            color: var(--uk-blue);
+            font-weight: 800;
+            box-shadow: 0 4px 15px rgba(1, 33, 105, 0.15);
+        }
+
+        .progress-container {
+            width: 100%;
+            background: #e8e8e8;
+            height: 8px;
+            border-radius: 5px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-gold);
+            width: 0%;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        .question-box {
+            font-family: 'Merriweather', serif;
+            font-size: 26px;
+            font-weight: 700;
+            text-align: center;
+            margin: 20px 0;
+            color: var(--uk-blue);
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .hint-box {
+            background: linear-gradient(135deg, #fff8e1 0%, #fff3cd 100%);
+            color: #856404;
+            padding: 18px;
+            border-radius: 12px;
+            font-size: 16px;
+            margin-bottom: 20px;
+            display: none;
+            border-left: 5px solid var(--gold);
+            animation: fadeIn 0.3s;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+        }
+
+        .hint-toggle {
+            color: var(--uk-blue);
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            margin-bottom: 15px;
+            display: block;
+            text-decoration: none;
+            background: linear-gradient(135deg, #e8f0ff 0%, #f0f4ff 100%);
+            padding: 12px 20px;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+        .hint-toggle:hover { 
+            background: linear-gradient(135deg, #d0e0ff 0%, #e0e8ff 100%);
+            transform: scale(1.02);
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 18px;
+            font-size: 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            outline: none;
+            transition: all 0.3s;
+            font-family: 'Montserrat', sans-serif;
+            background: white;
+        }
+        .input-field:focus { 
+            border-color: var(--uk-blue); 
+            box-shadow: 0 0 0 4px rgba(1, 33, 105, 0.1);
+        }
+
+        .shake { animation: shake 0.4s; border-color: var(--error) !important; background: #fff5f5 !important; }
+        .pulse { animation: pulse 0.4s; border-color: var(--success) !important; background: #f0fff4 !important; }
+        .correct-answer { 
+            border-color: var(--success) !important; 
+            background: linear-gradient(135deg, #f0fff4 0%, #e8f8f0 100%) !important; 
+            color: var(--success) !important; 
+            font-weight: 800;
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.2);
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .badge {
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .badge-easy { background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); color: #155724; }
+        .badge-medium { background: linear-gradient(135deg, #fff3cd 0%, #ffe69c 100%); color: #856404; }
+        .badge-hard { background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%); color: #721c24; }
+
+        .screen { display: none; }
+        .screen.active { display: block; }
+
+        .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+        .nav-controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 25px;
+            gap: 15px;
+        }
+        .btn-nav {
+            width: auto;
+            padding: 14px 28px;
+            font-size: 15px;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+        .btn-prev { background: linear-gradient(135deg, #f1f2f6 0%, #e8e9ed 100%); color: #636e72; border: none; }
+        .btn-next { background: var(--gradient-primary); color: white; border: none; }
+        .btn-next:hover { background: var(--gradient-primary); transform: translateY(-2px); }
+
+        .result-circle {
+            width: 160px; height: 160px;
+            border-radius: 50%;
+            background: conic-gradient(var(--success) 0%, #eee 0%);
+            margin: 20px auto;
+            display: flex; align-items: center; justify-content: center;
+            border: 6px solid white;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+        .result-inner {
+            width: 140px; height: 140px;
+            background: white;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 40px; font-weight: 900; 
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e8efff 100%);
+            border: 2px solid var(--uk-blue);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 20px;
+            font-size: 15px;
+            color: var(--uk-blue);
+            font-weight: 600;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(1, 33, 105, 0.1);
+        }
+
+        .shuffle-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--gradient-gold);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-left: 10px;
+            box-shadow: 0 3px 10px rgba(212, 175, 55, 0.4);
+        }
+
+        .seed-display {
+            font-size: 11px;
+            color: #999;
+            text-align: center;
+            margin-top: 15px;
+            font-family: monospace;
+            background: #f8f8f8;
+            padding: 8px;
+            border-radius: 6px;
+        }
+
+        .title-accent {
+            display: inline-block;
+            width: 60px;
+            height: 4px;
+            background: var(--gradient-gold);
+            margin: 10px auto 20px;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar"></div>
+
+    <div class="app-container">
+        
+        <!-- HEADER -->
+        <header id="app-header" style="display: none;">
+            <button class="back-btn" onclick="goHome()">
+                ← Меню
+            </button>
+            <div class="score-badge">
+                Score: <span id="session-score">0</span>/<span id="session-total">50</span>
+            </div>
+        </header>
+
+        <!-- HOME SCREEN -->
+        <div id="screen-home" class="screen active">
+            <div class="card" style="text-align: center; padding: 45px 25px;">
+                <h1>Idiom Master<br>200</h1>
+                <div class="title-accent"></div>
+                <p style="margin-bottom: 35px; font-style: italic; font-size: 17px; color: #666;">"Practice makes perfect"</p>
+                
+                <button class="btn btn-primary" onclick="goToTraining()" style="font-size: 19px; padding: 20px;">
+                    🚀 Start Training
+                </button>
+            </div>
+            
+            <div class="card">
+                <h3 style="color: var(--uk-blue); font-size: 18px; margin-bottom: 15px;">📖 How it works</h3>
+                <p style="font-size: 15px; line-height: 1.9;">
+                    1️⃣ Choose difficulty level<br>
+                    2️⃣ Select mode (Translate, Choose, or Type)<br>
+                    3️⃣ Complete ALL idioms from that level<br>
+                    4️⃣ <strong style="color: var(--uk-red);">🔀 Order randomizes every session!</strong>
+                </p>
+            </div>
+        </div>
+
+        <!-- TRAINING HUB -->
+        <div id="screen-training-hub" class="screen">
+            <div class="card">
+                <h2>Level</h2>
+                <div class="info-box" id="level-info">
+                    🟡 Medium: 100 idioms
+                </div>
+                <div class="mode-grid">
+                    <button class="btn btn-mode" onclick="selectDifficulty('easy', this)">
+                        🟢 Easy<br><small>50 idioms</small>
+                    </button>
+                    <button class="btn btn-mode selected" onclick="selectDifficulty('medium', this)">
+                        🟡 Medium<br><small>100 idioms</small>
+                    </button>
+                    <button class="btn btn-mode" onclick="selectDifficulty('hard', this)">
+                        🔴 Hard<br><small>50 idioms</small>
+                    </button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Mode</h2>
+                <button class="btn btn-mode selected" onclick="selectMode('en-ru', this)">🇬🇧 En - Ru</button>
+                <button class="btn btn-mode" onclick="selectMode('ru-en', this)">🇷🇺 Ru - En</button>
+                <button class="btn btn-mode" onclick="selectMode('choose', this)">🧩 Choose Option</button>
+                <button class="btn btn-mode" onclick="selectMode('type', this)">⌨️ Type Answer</button>
+                
+                <button class="btn btn-secondary" style="margin-top: 28px; font-size: 19px;" onclick="startQuiz()">
+                    ▶️ Start Full Test
+                </button>
+                <div class="seed-display" id="seed-display"></div>
+            </div>
+        </div>
+
+        <!-- QUIZ SCREEN -->
+        <div id="screen-quiz" class="screen">
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                    <div>
+                        <span id="difficulty-badge" class="badge badge-medium">Medium</span>
+                        <span class="shuffle-indicator">🔀 Random</span>
+                    </div>
+                    <span style="font-size: 14px; font-weight: 700; color: #999;">Q <span id="q-num">1</span>/<span id="q-total">50</span></span>
+                </div>
+                
+                <div class="progress-container">
+                    <div class="progress-fill" id="progress-bar"></div>
+                </div>
+
+                <div id="quiz-content">
+                    <!-- Dynamic Content -->
+                </div>
+
+                <div id="feedback-area" style="height: 30px; margin-top: 15px; text-align: center; font-weight: 800; font-size: 16px; letter-spacing: 0.5px;"></div>
+
+                <!-- Navigation Controls -->
+                <div class="nav-controls">
+                    <button class="btn btn-nav btn-prev" onclick="prevQuestion()" id="btn-prev">
+                        ⬅️ Prev
+                    </button>
+                    <button class="btn btn-nav btn-next" onclick="nextQuestion()" id="btn-next">
+                        Next ➡️
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="screen-result" class="screen">
+            <div class="card" style="text-align: center;">
+                <h2 style="border: none; padding: 0;">🎉 Completed!</h2>
+                
+                <div class="result-circle" id="result-circle">
+                    <div class="result-inner" id="final-percent">0%</div>
+                </div>
+                
+                <div style="font-size: 32px; font-weight: 900; margin: 20px 0;" id="final-score">40/50</div>
+                <p id="result-message" style="font-size: 19px; font-weight: 600; color: #666;">Excellent work!</p>
+                
+                <div class="info-box" style="margin-top: 25px;">
+                    📚 You practiced all <span id="total-practiced">50</span> idioms!<br>
+                    <small style="color: #999; font-size: 12px;">🔀 New random order next time</small>
+                </div>
+                
+                <button class="btn btn-primary" style="margin-top: 30px; font-size: 19px;" onclick="startQuiz()">
+                    🔄 Retry (New Order)
+                </button>
+                <button class="btn btn-outline" onclick="goHome()" style="font-size: 16px;">
+                    🏠 Home
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+<script>
+    // --- DATABASE (200 Idioms) ---
+    const idiomsDB = [
+        // EASY (1-50)
+        { id: 1, en: "A piece of cake", ru: "Проще простого", hint: "Связано с едой, очень легко", diff: 1 },
+        { id: 2, en: "Break a leg", ru: "Ни пуха ни пера", hint: "Пожелание удачи", diff: 1 },
+        { id: 3, en: "Cost an arm and a leg", ru: "Стоить очень дорого", hint: "Очень высокая цена", diff: 1 },
+        { id: 4, en: "Under the weather", ru: "Нездоровится", hint: "Плохое самочувствие", diff: 1 },
+        { id: 5, en: "Hit the sack", ru: "Лечь спать", hint: "Мешок для сна", diff: 1 },
+        { id: 6, en: "Once in a blue moon", ru: "Очень редко", hint: "Голубая луна", diff: 1 },
+        { id: 7, en: "See eye to eye", ru: "Быть в согласии", hint: "Смотреть одинаково", diff: 1 },
+        { id: 8, en: "Call it a day", ru: "Закончить работу", hint: "На сегодня хватит", diff: 1 },
+        { id: 9, en: "So far so good", ru: "Пока всё хорошо", hint: "Прогресс положительный", diff: 1 },
+        { id: 10, en: "Time flies", ru: "Время летит", hint: "Быстрое время", diff: 1 },
+        { id: 11, en: "Best friend", ru: "Лучший друг", hint: "Близкий товарищ", diff: 1 },
+        { id: 12, en: "Good morning", ru: "Доброе утро", hint: "Приветствие", diff: 1 },
+        { id: 13, en: "Thank you", ru: "Спасибо", hint: "Благодарность", diff: 1 },
+        { id: 14, en: "You're welcome", ru: "Пожалуйста", hint: "Ответ на спасибо", diff: 1 },
+        { id: 15, en: "How are you", ru: "Как дела", hint: "Вопрос", diff: 1 },
+        { id: 16, en: "I'm fine", ru: "Я в порядке", hint: "Ответ", diff: 1 },
+        { id: 17, en: "Good night", ru: "Спокойной ночи", hint: "Прощание", diff: 1 },
+        { id: 18, en: "See you later", ru: "Увидимся позже", hint: "До встречи", diff: 1 },
+        { id: 19, en: "Take care", ru: "Береги себя", hint: "Забота", diff: 1 },
+        { id: 20, en: "No problem", ru: "Без проблем", hint: "Легко", diff: 1 },
+        { id: 21, en: "Excuse me", ru: "Извините", hint: "Вежливость", diff: 1 },
+        { id: 22, en: "I'm sorry", ru: "Мне жаль", hint: "Извинение", diff: 1 },
+        { id: 23, en: "Good luck", ru: "Удачи", hint: "Пожелание", diff: 1 },
+        { id: 24, en: "Congratulations", ru: "Поздравляю", hint: "Успех", diff: 1 },
+        { id: 25, en: "Happy birthday", ru: "С днём рождения", hint: "Праздник", diff: 1 },
+        { id: 26, en: "Have fun", ru: "Веселись", hint: "Развлечение", diff: 1 },
+        { id: 27, en: "Enjoy your meal", ru: "Приятного аппетита", hint: "Еда", diff: 1 },
+        { id: 28, en: "Bless you", ru: "Будь здоров", hint: "Чихание", diff: 1 },
+        { id: 29, en: "Never mind", ru: "Неважно", hint: "Пустяк", diff: 1 },
+        { id: 30, en: "Of course", ru: "Конечно", hint: "Согласие", diff: 1 },
+        { id: 31, en: "I don't know", ru: "Я не знаю", hint: "Незнание", diff: 1 },
+        { id: 32, en: "I understand", ru: "Я понимаю", hint: "Понимание", diff: 1 },
+        { id: 33, en: "Let's go", ru: "Пойдём", hint: "Действие", diff: 1 },
+        { id: 34, en: "Wait a minute", ru: "Подожди минуту", hint: "Пауза", diff: 1 },
+        { id: 35, en: "Come in", ru: "Входите", hint: "Вход", diff: 1 },
+        { id: 36, en: "Sit down", ru: "Садитесь", hint: "Посадка", diff: 1 },
+        { id: 37, en: "Stand up", ru: "Встаньте", hint: "Подъём", diff: 1 },
+        { id: 38, en: "Be quiet", ru: "Тише", hint: "Тишина", diff: 1 },
+        { id: 39, en: "Listen to me", ru: "Послушай меня", hint: "Внимание", diff: 1 },
+        { id: 40, en: "Look at this", ru: "Посмотри на это", hint: "Взгляд", diff: 1 },
+        { id: 41, en: "Help me", ru: "Помоги мне", hint: "Помощь", diff: 1 },
+        { id: 42, en: "Follow me", ru: "Следуй за мной", hint: "Движение", diff: 1 },
+        { id: 43, en: "I'm hungry", ru: "Я голоден", hint: "Еда", diff: 1 },
+        { id: 44, en: "I'm thirsty", ru: "Я хочу пить", hint: "Вода", diff: 1 },
+        { id: 45, en: "I'm tired", ru: "Я устал", hint: "Усталость", diff: 1 },
+        { id: 46, en: "I'm happy", ru: "Я счастлив", hint: "Радость", diff: 1 },
+        { id: 47, en: "I'm sad", ru: "Я грустен", hint: "Грусть", diff: 1 },
+        { id: 48, en: "I'm angry", ru: "Я зол", hint: "Гнев", diff: 1 },
+        { id: 49, en: "I'm scared", ru: "Мне страшно", hint: "Страх", diff: 1 },
+        { id: 50, en: "I'm excited", ru: "Я взволнован", hint: "Эмоция", diff: 1 },
+        
+        // MEDIUM (51-150)
+        { id: 51, en: "Bite the bullet", ru: "Стиснуть зубы", hint: "Неприятное действие", diff: 2 },
+        { id: 52, en: "Cut corners", ru: "Схалтурить", hint: "Экономия качества", diff: 2 },
+        { id: 53, en: "Get cold feet", ru: "Струсить", hint: "Страх", diff: 2 },
+        { id: 54, en: "Hit the nail on the head", ru: "Попасть в точку", hint: "Точность", diff: 2 },
+        { id: 55, en: "Let the cat out of the bag", ru: "Проболтаться", hint: "Секрет", diff: 2 },
+        { id: 56, en: "Miss the boat", ru: "Упустить шанс", hint: "Опоздание", diff: 2 },
+        { id: 57, en: "On the ball", ru: "Быть в форме", hint: "Компетентность", diff: 2 },
+        { id: 58, en: "Speak of the devil", ru: "Лёгок на помине", hint: "Появление", diff: 2 },
+        { id: 59, en: "The best of both worlds", ru: "Золотая середина", hint: "Преимущества", diff: 2 },
+        { id: 60, en: "Wrap your head around", ru: "Вникнуть в суть", hint: "Понимание", diff: 2 },
+        { id: 61, en: "Break the ice", ru: "Растопить лёд", hint: "Начало разговора", diff: 2 },
+        { id: 62, en: "By the book", ru: "По правилам", hint: "Инструкции", diff: 2 },
+        { id: 63, en: "Catch someone's eye", ru: "Привлечь внимание", hint: "Заметить", diff: 2 },
+        { id: 64, en: "Come clean", ru: "Признаться", hint: "Правда", diff: 2 },
+        { id: 65, en: "Cost a fortune", ru: "Стоить состояние", hint: "Дорого", diff: 2 },
+        { id: 66, en: "Cross that bridge", ru: "Не забегать вперёд", hint: "Будущее", diff: 2 },
+        { id: 67, en: "Cut to the chase", ru: "Перейти к сути", hint: "Краткость", diff: 2 },
+        { id: 68, en: "Do someone a favor", ru: "Сделать одолжение", hint: "Помощь", diff: 2 },
+        { id: 69, en: "Drop someone a line", ru: "Написать письмо", hint: "Связь", diff: 2 },
+        { id: 70, en: "Easy does it", ru: "Тише едешь", hint: "Осторожность", diff: 2 },
+        { id: 71, en: "Face the music", ru: "Ответить за поступки", hint: "Последствия", diff: 2 },
+        { id: 72, en: "Get a kick out of", ru: "Получать удовольствие", hint: "Наслаждение", diff: 2 },
+        { id: 73, en: "Get the hang of", ru: "Освоить", hint: "Навык", diff: 2 },
+        { id: 74, en: "Give someone a hand", ru: "Помочь", hint: "Рука помощи", diff: 2 },
+        { id: 75, en: "Go with the flow", ru: "Плыть по течению", hint: "Адаптация", diff: 2 },
+        { id: 76, en: "Have a blast", ru: "Отлично провести время", hint: "Веселье", diff: 2 },
+        { id: 77, en: "Have second thoughts", ru: "Засомневаться", hint: "Сомнения", diff: 2 },
+        { id: 78, en: "Head over heels", ru: "Без ума", hint: "Любовь", diff: 2 },
+        { id: 79, en: "In a nutshell", ru: "В двух словах", hint: "Кратко", diff: 2 },
+        { id: 80, en: "In the same boat", ru: "В одной лодке", hint: "Ситуация", diff: 2 },
+        { id: 81, en: "Keep in touch", ru: "Поддерживать связь", hint: "Контакт", diff: 2 },
+        { id: 82, en: "Keep your cool", ru: "Сохранять спокойствие", hint: "Хладнокровие", diff: 2 },
+        { id: 83, en: "Kill time", ru: "Убить время", hint: "Скука", diff: 2 },
+        { id: 84, en: "Last but not least", ru: "И наконец", hint: "Важность", diff: 2 },
+        { id: 85, en: "Make a difference", ru: "Иметь значение", hint: "Влияние", diff: 2 },
+        { id: 86, en: "Make ends meet", ru: "Сводить концы", hint: "Деньги", diff: 2 },
+        { id: 87, en: "Make up your mind", ru: "Решить", hint: "Выбор", diff: 2 },
+        { id: 88, en: "Mind your own business", ru: "Не суй нос", hint: "Личное", diff: 2 },
+        { id: 89, en: "No brainer", ru: "Простое решение", hint: "Очевидно", diff: 2 },
+        { id: 90, en: "On the same page", ru: "Понимать друг друга", hint: "Согласие", diff: 2 },
+        { id: 91, en: "Out of the blue", ru: "Неожиданно", hint: "Внезапно", diff: 2 },
+        { id: 92, en: "Play it by ear", ru: "Действовать по ситуации", hint: "Импровизация", diff: 2 },
+        { id: 93, en: "Pull someone's leg", ru: "Подкалывать", hint: "Шутка", diff: 2 },
+        { id: 94, en: "Put yourself in my shoes", ru: "Войди в положение", hint: "Эмпатия", diff: 2 },
+        { id: 95, en: "Ring a bell", ru: "Напомнить что-то", hint: "Память", diff: 2 },
+        { id: 96, en: "Rule of thumb", ru: "Общее правило", hint: "Принцип", diff: 2 },
+        { id: 97, en: "Save for a rainy day", ru: "Отложить на чёрный день", hint: "Копить", diff: 2 },
+        { id: 98, en: "Short and sweet", ru: "Кратко и ясно", hint: "Лаконичность", diff: 2 },
+        { id: 99, en: "Sit tight", ru: "Ждать", hint: "Терпение", diff: 2 },
+        { id: 100, en: "Sleep on it", ru: "Обдумать", hint: "Завтра", diff: 2 },
+        { id: 101, en: "Take it easy", ru: "Не напрягайся", hint: "Расслабление", diff: 2 },
+        { id: 102, en: "Take your time", ru: "Не торопись", hint: "Спокойствие", diff: 2 },
+        { id: 103, en: "The early bird catches the worm", ru: "Кто рано встаёт", hint: "Ранний подъём", diff: 2 },
+        { id: 104, en: "Think outside the box", ru: "Мыслить нестандартно", hint: "Креатив", diff: 2 },
+        { id: 105, en: "Throw in the towel", ru: "Сдаться", hint: "Поражение", diff: 2 },
+        { id: 106, en: "Time will tell", ru: "Время покажет", hint: "Будущее", diff: 2 },
+        { id: 107, en: "To make a long story short", ru: "Короче говоря", hint: "Итог", diff: 2 },
+        { id: 108, en: "Turn a blind eye", ru: "Закрывать глаза", hint: "Игнор", diff: 2 },
+        { id: 109, en: "Under pressure", ru: "Под давлением", hint: "Стресс", diff: 2 },
+        { id: 110, en: "Up in the air", ru: "Под вопросом", hint: "Неясно", diff: 2 },
+        { id: 111, en: "Up to you", ru: "Решать тебе", hint: "Выбор", diff: 2 },
+        { id: 112, en: "Wait and see", ru: "Посмотрим", hint: "Ожидание", diff: 2 },
+        { id: 113, en: "Water under the bridge", ru: "Прошлое забыто", hint: "История", diff: 2 },
+        { id: 114, en: "Way to go", ru: "Так держать", hint: "Похвала", diff: 2 },
+        { id: 115, en: "We'll see", ru: "Посмотрим", hint: "Неопределённость", diff: 2 },
+        { id: 116, en: "What a pity", ru: "Как жаль", hint: "Сожаление", diff: 2 },
+        { id: 117, en: "What's up", ru: "Что нового", hint: "Привет", diff: 2 },
+        { id: 118, en: "When in Rome", ru: "В чужой монастырь", hint: "Обычаи", diff: 2 },
+        { id: 119, en: "With flying colors", ru: "С блеском", hint: "Успех", diff: 2 },
+        { id: 120, en: "Word of mouth", ru: "Из уст в уста", hint: "Слухи", diff: 2 },
+        { id: 121, en: "You can say that again", ru: "Это точно", hint: "Согласие", diff: 2 },
+        { id: 122, en: "You're kidding", ru: "Ты шутишь", hint: "Неверие", diff: 2 },
+        { id: 123, en: "Zero tolerance", ru: "Нулевая терпимость", hint: "Строгость", diff: 2 },
+        { id: 124, en: "Zip your lip", ru: "Заткнись", hint: "Тишина", diff: 2 },
+        { id: 125, en: "Actions speak louder", ru: "Дела важнее слов", hint: "Действия", diff: 2 },
+        { id: 126, en: "A storm in a teacup", ru: "Буря в стакане", hint: "Преувеличение", diff: 2 },
+        { id: 127, en: "Back to the drawing board", ru: "Начать сначала", hint: "План провалился", diff: 2 },
+        { id: 128, en: "Ball is in your court", ru: "Твой ход", hint: "Решение за тобой", diff: 2 },
+        { id: 129, en: "Beat around the bush", ru: "Ходить вокруг да около", hint: "Не прямо", diff: 2 },
+        { id: 130, en: "Blessing in disguise", ru: "Не было бы счастья", hint: "Удача через неудачу", diff: 2 },
+        { id: 131, en: "Blow off steam", ru: "Выпустить пар", hint: "Снять стресс", diff: 2 },
+        { id: 132, en: "Break the bank", ru: "Разориться", hint: "Потратить все деньги", diff: 2 },
+        { id: 133, en: "Bring home the bacon", ru: "Кормить семью", hint: "Зарабатывать", diff: 2 },
+        { id: 134, en: "Burn the midnight oil", ru: "Засиживаться допоздна", hint: "Работать ночью", diff: 2 },
+        { id: 135, en: "By the skin of your teeth", ru: "Чудом", hint: "Едва-едва", diff: 2 },
+        { id: 136, en: "Call a spade a spade", ru: "Называть вещи своими именами", hint: "Говорить прямо", diff: 2 },
+        { id: 137, en: "Can't judge a book by its cover", ru: "Не суди по обложке", hint: "Внешность обманчива", diff: 2 },
+        { id: 138, en: "Chip on your shoulder", ru: "Комплекс", hint: "Обида на мир", diff: 2 },
+        { id: 139, en: "Clean as a whistle", ru: "Чистый как слеза", hint: "Идеально чисто", diff: 2 },
+        { id: 140, en: "Come hell or high water", ru: "Что бы ни случилось", hint: "При любых обстоятельствах", diff: 2 },
+        { id: 141, en: "Cry over spilled milk", ru: "Лить слёзы над пролитым", hint: "Бесполезно сожалеть", diff: 2 },
+        { id: 142, en: "Curiosity killed the cat", ru: "Любопытной Варваре", hint: "Опасность любопытства", diff: 2 },
+        { id: 143, en: "Cut someone some slack", ru: "Не быть слишком строгим", hint: "Проявить снисхождение", diff: 2 },
+        { id: 144, en: "Devil's advocate", ru: "Адвокат дьявола", hint: "Критик ради дискуссии", diff: 2 },
+        { id: 145, en: "Don't count your chickens", ru: "Цыплят по осени считают", hint: "Не радоваться раньше времени", diff: 2 },
+        { id: 146, en: "Draw the line", ru: "Провести черту", hint: "Установить границу", diff: 2 },
+        { id: 147, en: "Drive someone up the wall", ru: "Доводить до белого каления", hint: "Сильно раздражать", diff: 2 },
+        { id: 148, en: "Easy come, easy go", ru: "Легко пришло, легко ушло", hint: "Быстро потрачено", diff: 2 },
+        { id: 149, en: "Every cloud has a silver lining", ru: "Нет худа без добра", hint: "Надежда в трудностях", diff: 2 },
+        { id: 150, en: "Fair and square", ru: "Честно", hint: "Без обмана", diff: 2 },
+
+        // HARD (151-200)
+        { id: 151, en: "Far cry from", ru: "Далеко от", hint: "Сильно отличается", diff: 3 },
+        { id: 152, en: "Fit as a fiddle", ru: "Здоров как бык", hint: "В отличной форме", diff: 3 },
+        { id: 153, en: "Flog a dead horse", ru: "Тратить силы впустую", hint: "Бесполезное дело", diff: 3 },
+        { id: 154, en: "From scratch", ru: "С нуля", hint: "Начать заново", diff: 3 },
+        { id: 155, en: "Get wind of something", ru: "Пронюхать о чём-то", hint: "Узнать секрет", diff: 3 },
+        { id: 156, en: "Give someone the benefit of the doubt", ru: "Поверить на слово", hint: "Дать шанс", diff: 3 },
+        { id: 157, en: "Go down in flames", ru: "Провалиться с треском", hint: "Полный провал", diff: 3 },
+        { id: 158, en: "Go out on a limb", ru: "Рисковать", hint: "Подставить себя", diff: 3 },
+        { id: 159, en: "Good things come to those who wait", ru: "Терпение и труд", hint: "Награда за ожидание", diff: 3 },
+        { id: 160, en: "Grasp at straws", ru: "Хвататься за соломинку", hint: "Отчаянная попытка", diff: 3 },
+        { id: 161, en: "Green with envy", ru: "Зелёный от зависти", hint: "Сильная зависть", diff: 3 },
+        { id: 162, en: "Hear it on the grapevine", ru: "Узнать по слухам", hint: "Неофициальная информация", diff: 3 },
+        { id: 163, en: "Hit the books", ru: "Зубрить", hint: "Усердно учиться", diff: 3 },
+        { id: 164, en: "Hit the road", ru: "Отправляться в путь", hint: "Уехать", diff: 3 },
+        { id: 165, en: "Hold your horses", ru: "Не торопись", hint: "Подожди", diff: 3 },
+        { id: 166, en: "In hot water", ru: "В переделке", hint: "В беде", diff: 3 },
+        { id: 167, en: "It takes two to tango", ru: "Нужны двое для танго", hint: "Оба виноваты", diff: 3 },
+        { id: 168, en: "Jump the gun", ru: "Поторопиться", hint: "Действовать раньше времени", diff: 3 },
+        { id: 169, en: "Keep someone posted", ru: "Держать в курсе", hint: "Информировать", diff: 3 },
+        { id: 170, en: "Kick the bucket", ru: "Откинуть коньки", hint: "Умереть", diff: 3 },
+        { id: 171, en: "Knock on wood", ru: "Чтоб не сглазить", hint: "Суеверие", diff: 3 },
+        { id: 172, en: "Let sleeping dogs lie", ru: "Не буди лиха", hint: "Не трогать проблему", diff: 3 },
+        { id: 173, en: "Like a bull in a china shop", ru: "Как слон в посудной лавке", hint: "Неуклюжий", diff: 3 },
+        { id: 174, en: "Live and learn", ru: "Век живи, век учись", hint: "Опыт через ошибки", diff: 3 },
+        { id: 175, en: "Long story short", ru: "Короче говоря", hint: "Если кратко", diff: 3 },
+        { id: 176, en: "Make a mountain out of a molehill", ru: "Делать из мухи слона", hint: "Преувеличивать", diff: 3 },
+        { id: 177, en: "Method to my madness", ru: "Метод в моём безумии", hint: "Логика в хаосе", diff: 3 },
+        { id: 178, en: "Money doesn't grow on trees", ru: "Деньги на деревьях не растут", hint: "Нужно экономить", diff: 3 },
+        { id: 179, en: "No pain, no gain", ru: "Без труда не вытащишь рыбку", hint: "Усилие необходимо", diff: 3 },
+        { id: 180, en: "Off the hook", ru: "С крючка сняли", hint: "Избежать наказания", diff: 3 },
+        { id: 181, en: "On thin ice", ru: "На тонком льду", hint: "В опасной ситуации", diff: 3 },
+        { id: 182, en: "Practice makes perfect", ru: "Повторение - мать учения", hint: "Тренировка ведёт к мастерству", diff: 3 },
+        { id: 183, en: "Rain on someone's parade", ru: "Испортить праздник", hint: "Разочаровать кого-то", diff: 3 },
+        { id: 184, en: "Read between the lines", ru: "Читать между строк", hint: "Понимать скрытый смысл", diff: 3 },
+        { id: 185, en: "Ride shotgun", ru: "Ехать на переднем сиденье", hint: "Пассажир рядом с водителем", diff: 3 },
+        { id: 186, en: "Ring hollow", ru: "Звучать фальшиво", hint: "Неискренне", diff: 3 },
+        { id: 187, en: "Rub someone the wrong way", ru: "Раздражать кого-то", hint: "Вызывать антипатию", diff: 3 },
+        { id: 188, en: "Run out of steam", ru: "Выдохся", hint: "Потерять энергию", diff: 3 },
+        { id: 189, en: "Salt of the earth", ru: "Соль земли", hint: "Замечательный человек", diff: 3 },
+        { id: 190, en: "Scapegoat", ru: "Козёл отпущения", hint: "Тот, на кого сваливают вину", diff: 3 },
+        { id: 191, en: "See the writing on the wall", ru: "Предвидеть беду", hint: "Понимать, что случится плохое", diff: 3 },
+        { id: 192, en: "Shoot the breeze", ru: "Болтать ни о чём", hint: "Лёгкий разговор", diff: 3 },
+        { id: 193, en: "Sick and tired", ru: "По горло сыт", hint: "Сильно надоело", diff: 3 },
+        { id: 194, en: "Sit on the fence", ru: "Не занимать сторону", hint: "Нерешительность", diff: 3 },
+        { id: 195, en: "Skimp and save", ru: "Экономить на всём", hint: "Жить в бедности", diff: 3 },
+        { id: 196, en: "Slip through the cracks", ru: "Остаться незамеченным", hint: "Быть упущенным", diff: 3 },
+        { id: 197, en: "Snowball effect", ru: "Эффект снежного кома", hint: "Быстрое увеличение", diff: 3 },
+        { id: 198, en: "Sour grapes", ru: "Зелёный виноград", hint: "Притворное равнодушие", diff: 3 },
+        { id: 199, en: "Spill the beans", ru: "Выдать секрет", hint: "Рассказать тайну", diff: 3 },
+        { id: 200, en: "Stab in the back", ru: "Удар в спину", hint: "Предательство", diff: 3 }
+    ];
+
+    // --- STATE ---
+    let currentState = {
+        difficulty: 'medium',
+        mode: 'en-ru',
+        session: [],
+        totalQuestions: 0,
+        currentIdx: 0,
+        score: 0,
+        isAnswered: false,
+        userAnswers: {},
+        sessionSeed: 0
+    };
+
+    // --- FISHER-YATES SHUFFLE ---
+    function shuffleArray(array) {
+        const shuffled = [...array];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        return shuffled;
+    }
+
+    function generateSessionSeed() {
+        return Math.floor(Math.random() * 1000000);
+    }
+
+    // --- NAVIGATION ---
+    function showScreen(id) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        
+        const header = document.getElementById('app-header');
+        if (id === 'screen-home') header.style.display = 'none';
+        else header.style.display = 'flex';
+    }
+
+    function goHome() {
+        showScreen('screen-home');
+    }
+
+    function goToTraining() {
+        document.querySelectorAll('.btn-mode').forEach(b => b.classList.remove('selected'));
+        currentState.difficulty = 'medium';
+        currentState.mode = 'en-ru';
+        updateLevelInfo();
+        updateModeVisuals();
+        showScreen('screen-training-hub');
+    }
+
+    function selectDifficulty(diff, btn) {
+        currentState.difficulty = diff;
+        document.querySelectorAll('.btn-mode').forEach(b => {
+            if(b.innerText.includes('Easy') || b.innerText.includes('Medium') || b.innerText.includes('Hard')) {
+                b.classList.remove('selected');
+            }
+        });
+        btn.classList.add('selected');
+        updateLevelInfo();
+    }
+
+    function updateLevelInfo() {
+        const infoBox = document.getElementById('level-info');
+        let count = 0;
+        let icon = '';
+        if (currentState.difficulty === 'easy') { count = 50; icon = '🟢'; }
+        else if (currentState.difficulty === 'medium') { count = 100; icon = '🟡'; }
+        else { count = 50; icon = '🔴'; }
+        infoBox.innerHTML = `${icon} ${currentState.difficulty.charAt(0).toUpperCase() + currentState.difficulty.slice(1)}: ${count} idioms`;
+    }
+
+    function selectMode(mode, btn) {
+        currentState.mode = mode;
+        document.querySelectorAll('.btn-mode').forEach(b => {
+            if(b.innerText.includes('En -') || b.innerText.includes('Ru -') || b.innerText.includes('Choose') || b.innerText.includes('Type')) {
+                b.classList.remove('selected');
+            }
+        });
+        btn.classList.add('selected');
+    }
+
+    function updateModeVisuals() {}
+
+    // --- QUIZ LOGIC ---
+    function startQuiz() {
+        currentState.sessionSeed = generateSessionSeed();
+        console.log(`🎲 New Session Seed: ${currentState.sessionSeed}`);
+        
+        let pool = idiomsDB.filter(i => {
+            if (currentState.difficulty === 'easy') return i.diff === 1;
+            if (currentState.difficulty === 'medium') return i.diff === 2;
+            if (currentState.difficulty === 'hard') return i.diff === 3;
+            return true;
+        });
+
+        pool = shuffleArray(pool);
+        
+        currentState.session = pool;
+        currentState.totalQuestions = pool.length;
+        currentState.currentIdx = 0;
+        currentState.score = 0;
+        currentState.isAnswered = false;
+        currentState.userAnswers = {};
+
+        const badge = document.getElementById('difficulty-badge');
+        badge.className = `badge badge-${currentState.difficulty}`;
+        badge.innerText = currentState.difficulty === 'easy' ? 'Easy' : currentState.difficulty === 'medium' ? 'Medium' : 'Hard';
+
+        document.getElementById('session-total').innerText = currentState.totalQuestions;
+        document.getElementById('q-total').innerText = currentState.totalQuestions;
+        document.getElementById('seed-display').innerText = `🎲 Session ID: ${currentState.sessionSeed}`;
+
+        updateScoreDisplay();
+        showScreen('screen-quiz');
+        renderQuestion();
+    }
+
+    function updateScoreDisplay() {
+        document.getElementById('session-score').innerText = currentState.score;
+    }
+
+    function renderQuestion() {
+        const q = currentState.session[currentState.currentIdx];
+        const container = document.getElementById('quiz-content');
+        const feedback = document.getElementById('feedback-area');
+        
+        currentState.isAnswered = q.answered || false;
+        feedback.innerHTML = '';
+        feedback.style.color = 'transparent';
+
+        const pct = ((currentState.currentIdx) / currentState.totalQuestions) * 100;
+        document.getElementById('progress-bar').style.width = `${pct}%`;
+        document.getElementById('q-num').innerText = currentState.currentIdx + 1;
+
+        document.getElementById('btn-prev').disabled = currentState.currentIdx === 0;
+        document.getElementById('btn-prev').style.opacity = currentState.currentIdx === 0 ? '0.5' : '1';
+        
+        if (currentState.currentIdx === currentState.totalQuestions - 1) {
+            document.getElementById('btn-next').innerHTML = 'Finish 🏁';
+            document.getElementById('btn-next').onclick = finishQuiz;
+        } else {
+            document.getElementById('btn-next').innerHTML = 'Next ➡️';
+            document.getElementById('btn-next').onclick = nextQuestion;
+        }
+
+        let html = '';
+        let options = [];
+        const savedAnswer = currentState.userAnswers[currentState.currentIdx];
+
+        let hintContent = q.hint;
+        let hintText = "💡 Show Hint";
+
+        if (currentState.mode === 'choose' || currentState.mode === 'type') {
+            hintContent = q.en; 
+            hintText = "💡 Show Answer (EN)";
+        }
+
+        if (currentState.mode === 'en-ru') {
+            html = `
+                <div class="question-box">${q.en}</div>
+                <span class="hint-toggle" onclick="toggleHint(this)">${hintText}</span>
+                <div class="hint-box">${q.hint}</div>
+            `;
+            options = generateOptions(q, 'ru');
+            options.forEach((opt, idx) => {
+                let btnClass = 'btn btn-outline';
+                let disabled = '';
+                if (savedAnswer) {
+                    disabled = 'disabled';
+                    if (opt.isCorrect && savedAnswer.correct) btnClass += ' correct-answer';
+                    else if (!opt.isCorrect && !savedAnswer.correct && savedAnswer.selected === idx) btnClass += ' shake';
+                }
+                html += `<button class="${btnClass}" onclick="checkAnswer(this, ${opt.isCorrect}, ${idx})" ${disabled}>${opt.text}</button>`;
+            });
+        } 
+        else if (currentState.mode === 'ru-en') {
+            html = `
+                <div class="question-box">${q.ru}</div>
+                <span class="hint-toggle" onclick="toggleHint(this)">${hintText}</span>
+                <div class="hint-box">${q.hint}</div>
+            `;
+            options = generateOptions(q, 'en');
+            options.forEach((opt, idx) => {
+                let btnClass = 'btn btn-outline';
+                let disabled = '';
+                if (savedAnswer) {
+                    disabled = 'disabled';
+                    if (opt.isCorrect && savedAnswer.correct) btnClass += ' correct-answer';
+                    else if (!opt.isCorrect && !savedAnswer.correct && savedAnswer.selected === idx) btnClass += ' shake';
+                }
+                html += `<button class="${btnClass}" onclick="checkAnswer(this, ${opt.isCorrect}, ${idx})" ${disabled}>${opt.text}</button>`;
+            });
+        }
+        else if (currentState.mode === 'choose') {
+            html = `
+                <div class="question-box">${q.ru}</div>
+                <span class="hint-toggle" onclick="toggleHint(this)">${hintText}</span>
+                <div class="hint-box" style="font-family: monospace; font-size: 18px;">${q.en}</div>
+            `;
+            options = generateOptions(q, 'en');
+            options.forEach((opt, idx) => {
+                let btnClass = 'btn btn-outline';
+                let disabled = '';
+                if (savedAnswer) {
+                    disabled = 'disabled';
+                    if (opt.isCorrect && savedAnswer.correct) btnClass += ' correct-answer';
+                    else if (!opt.isCorrect && !savedAnswer.correct && savedAnswer.selected === idx) btnClass += ' shake';
+                }
+                html += `<button class="${btnClass}" onclick="checkAnswer(this, ${opt.isCorrect}, ${idx})" ${disabled}>${opt.text}</button>`;
+            });
+        }
+        else if (currentState.mode === 'type') {
+            html = `
+                <div class="question-box">${q.ru}</div>
+                <span class="hint-toggle" onclick="toggleHint(this, 'type')">${hintText}</span>
+                <div class="hint-box" id="type-hint" style="font-family: monospace; font-size: 20px; color: var(--uk-blue);">${q.en}</div>
+                <input type="text" class="input-field" id="type-input" placeholder="Type idiom in English..." autocomplete="off" ${savedAnswer ? 'disabled' : ''} value="${savedAnswer ? savedAnswer.text || '' : ''}">
+                <button class="btn btn-primary" onclick="checkTypeAnswer()" ${savedAnswer ? 'disabled' : ''}>Check Answer</button>
+            `;
+        }
+
+        container.innerHTML = html;
+        
+        if (savedAnswer) {
+            if (savedAnswer.correct) {
+                feedback.innerHTML = '✅ Correct!';
+                feedback.style.color = 'var(--success)';
+            } else {
+                feedback.innerHTML = `❌ Incorrect!`;
+                feedback.style.color = 'var(--error)';
+            }
+        }
+        
+        if (currentState.mode === 'type' && !savedAnswer) {
+            setTimeout(() => document.getElementById('type-input').focus(), 100);
+        }
+    }
+
+    function toggleHint(el, type) {
+        const hintBox = el.nextElementSibling;
+        if (hintBox.style.display === 'block') {
+            hintBox.style.display = 'none';
+            el.innerText = type === 'type' ? '💡 Show Answer (EN)' : '💡 Show Hint';
+        } else {
+            hintBox.style.display = 'block';
+            el.innerText = '🙈 Hide';
+        }
+    }
+
+    function generateOptions(correctItem, field) {
+        let opts = [{ text: correctItem[field], isCorrect: true }];
+        const others = shuffleArray(idiomsDB.filter(i => i.id !== correctItem.id && i.diff === correctItem.diff)).slice(0, 3);
+        others.forEach(i => opts.push({ text: i[field], isCorrect: false }));
+        return shuffleArray(opts);
+    }
+
+    function checkAnswer(btn, isCorrect, idx) {
+        if (currentState.isAnswered) return;
+        currentState.isAnswered = true;
+
+        const feedback = document.getElementById('feedback-area');
+        const q = currentState.session[currentState.currentIdx];
+        
+        currentState.userAnswers[currentState.currentIdx] = {
+            correct: isCorrect,
+            selected: idx
+        };
+        q.answered = true;
+        
+        if (isCorrect) {
+            btn.classList.add('pulse');
+            btn.classList.add('correct-answer');
+            feedback.innerHTML = "✅ Correct!";
+            feedback.style.color = "var(--success)";
+            currentState.score++;
+            updateScoreDisplay();
+        } else {
+            btn.classList.add('shake');
+            feedback.innerHTML = `❌ Incorrect!`;
+            feedback.style.color = "var(--error)";
+            
+            const buttons = document.querySelectorAll('#quiz-content .btn-outline');
+            buttons.forEach((b, i) => {
+                if (b.innerText === (currentState.mode === 'en-ru' ? q.ru : q.en)) {
+                    b.classList.add('correct-answer');
+                }
+            });
+        }
+
+        document.querySelectorAll('#quiz-content .btn').forEach(b => {
+            b.disabled = true;
+        });
+    }
+
+    function checkTypeAnswer() {
+        if (currentState.isAnswered) return;
+        
+        const input = document.getElementById('type-input');
+        const userVal = input.value.trim().toLowerCase();
+        const q = currentState.session[currentState.currentIdx];
+        const correctVal = q.en.toLowerCase();
+        
+        const cleanUser = userVal.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g,"");
+        const cleanCorrect = correctVal.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g,"");
+
+        const feedback = document.getElementById('feedback-area');
+        currentState.isAnswered = true;
+        
+        currentState.userAnswers[currentState.currentIdx] = {
+            correct: cleanUser === cleanCorrect,
+            text: input.value
+        };
+        q.answered = true;
+
+        if (cleanUser === cleanCorrect) {
+            input.classList.add('pulse');
+            input.classList.add('correct-answer');
+            feedback.innerHTML = "✅ Correct!";
+            feedback.style.color = "var(--success)";
+            currentState.score++;
+            updateScoreDisplay();
+        } else {
+            input.classList.add('shake');
+            feedback.innerHTML = `❌ Incorrect!`;
+            feedback.style.color = "var(--error)";
+        }
+
+        input.disabled = true;
+        document.querySelector('#quiz-content .btn-primary').disabled = true;
+    }
+
+    function prevQuestion() {
+        if (currentState.currentIdx > 0) {
+            currentState.currentIdx--;
+            currentState.isAnswered = false;
+            renderQuestion();
+        }
+    }
+
+    function nextQuestion() {
+        if (currentState.currentIdx < currentState.totalQuestions - 1) {
+            currentState.currentIdx++;
+            currentState.isAnswered = false;
+            renderQuestion();
+        }
+    }
+
+    function finishQuiz() {
+        document.getElementById('progress-bar').style.width = '100%';
+        
+        const percent = Math.round((currentState.score / currentState.totalQuestions) * 100);
+        document.getElementById('final-percent').innerText = `${percent}%`;
+        document.getElementById('final-score').innerText = `${currentState.score}/${currentState.totalQuestions}`;
+        document.getElementById('result-circle').style.background = `conic-gradient(var(--success) ${percent}%, #eee ${percent}%)`;
+        document.getElementById('total-practiced').innerText = currentState.totalQuestions;
+        
+        const msg = document.getElementById('result-message');
+        if (percent === 100) msg.innerText = "🏆 Perfect! You are a Master!";
+        else if (percent >= 80) msg.innerText = "🌟 Excellent result!";
+        else if (percent >= 60) msg.innerText = "👍 Good job!";
+        else msg.innerText = "📚 Keep practicing!";
+        
+        showScreen('screen-result');
+    }
+
+    // Init
+    updateLevelInfo();
+    showScreen('screen-home');
+</script>
+</body>
+</html>
+
